@@ -1,0 +1,138 @@
+@baseUrl = http://localhost:8080
+@apiKey = SUBSTITUA_PELA_CHAVE_GERADA
+
+### Health público - espera 200
+GET {{baseUrl}}/health
+
+### Sem chave em coleção - espera 401
+GET {{baseUrl}}/canteiros
+
+### Chave inválida em coleção - espera 401
+GET {{baseUrl}}/canteiros
+X-API-Key: horta_chave_invalida
+
+### Listar - espera 200
+GET {{baseUrl}}/canteiros
+X-API-Key: {{apiKey}}
+
+### Criar sem chave - espera 401
+POST {{baseUrl}}/canteiros
+Content-Type: application/json
+
+{
+  "nome": "Canteiro sem chave",
+  "area_m2": 10,
+  "tipo_solo": "humoso",
+  "responsavel": "Ana Silva",
+  "data_criacao": "2026-12-01"
+}
+
+### Criar válido - espera 201
+POST {{baseUrl}}/canteiros
+X-API-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "nome": "Canteiro de ervas",
+  "area_m2": 12.5,
+  "tipo_solo": "humoso",
+  "responsavel": "Ana Silva",
+  "data_criacao": "2026-12-01"
+}
+
+### Criar inválido - espera 400
+POST {{baseUrl}}/canteiros
+X-API-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "nome": "",
+  "area_m2": -2,
+  "tipo_solo": "pedroso",
+  "responsavel": "",
+  "data_criacao": "2028-01-01"
+}
+
+### Criar JSON inválido - espera 400
+POST {{baseUrl}}/canteiros
+X-API-Key: {{apiKey}}
+Content-Type: application/json
+
+{ "nome": "Teste", 
+
+### Buscar válido - substitua o id - espera 200
+GET {{baseUrl}}/canteiros/1
+X-API-Key: {{apiKey}}
+
+### Buscar inexistente - espera 404
+GET {{baseUrl}}/canteiros/999999
+X-API-Key: {{apiKey}}
+
+### Buscar sem chave - espera 401
+GET {{baseUrl}}/canteiros/1
+
+### ID inválido - espera 400
+GET {{baseUrl}}/canteiros/abc
+X-API-Key: {{apiKey}}
+
+### Atualizar sem chave - espera 401
+PUT {{baseUrl}}/canteiros/1
+Content-Type: application/json
+
+{
+  "nome": "Canteiro sem chave",
+  "area_m2": 10,
+  "tipo_solo": "humoso",
+  "responsavel": "Ana Silva",
+  "data_criacao": "2026-12-01"
+}
+
+### Atualizar válido - substitua o id - espera 200
+PUT {{baseUrl}}/canteiros/1
+X-API-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "nome": "Canteiro de hortaliças",
+  "area_m2": 20,
+  "tipo_solo": "misto",
+  "responsavel": "João Souza",
+  "data_criacao": "2026-11-30"
+}
+
+### Atualizar dados inválidos - espera 400
+PUT {{baseUrl}}/canteiros/1
+X-API-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "nome": "",
+  "area_m2": 0,
+  "tipo_solo": "terra",
+  "responsavel": "",
+  "data_criacao": "2026-11-30"
+}
+
+### Atualizar inexistente - espera 404
+PUT {{baseUrl}}/canteiros/999999
+X-API-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "nome": "Canteiro novo",
+  "area_m2": 10,
+  "tipo_solo": "arenoso",
+  "responsavel": "Maria Lima",
+  "data_criacao": "2026-11-30"
+}
+
+### Excluir válido - substitua o id - espera 204
+DELETE {{baseUrl}}/canteiros/1
+X-API-Key: {{apiKey}}
+
+### Excluir sem chave - espera 401
+DELETE {{baseUrl}}/canteiros/1
+
+### Excluir inexistente - espera 404
+DELETE {{baseUrl}}/canteiros/999999
+X-API-Key: {{apiKey}}
